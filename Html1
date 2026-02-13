@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💝</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to right, #ffafbd, #ffc3a0);
+        overflow: hidden;
+        color: #ff4757;
+    }
+
+    h1 {
+        margin-top: 100px;
+        font-size: 2rem;
+    }
+
+    button {
+        padding: 12px 25px;
+        margin: 15px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        background-color: #ff6b6b;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    button:hover {
+        background-color: #ff8787;
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        position: absolute;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 24px;
+        animation: float 10s linear infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1 id="question">Do you like me?</h1>
+
+<div id="buttons">
+    <button onclick="answerYes()">Yes</button>
+    <button id="noBtn">No</button>
+</div>
+
+<h2 id="response" class="hidden"></h2>
+
+<script>
+let step = 1;
+const noBtn = document.getElementById("noBtn");
+
+// 💨 Move button randomly
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+function answerYes() {
+    if (step === 1) {
+        document.getElementById("response").innerText =
+            "I don't like you, I love you! ❤️";
+        document.getElementById("response").classList.remove("hidden");
+
+        document.getElementById("question").innerText =
+            "How much do you love me?";
+        step = 2;
+    }
+    else if (step === 2) {
+        document.getElementById("response").innerText =
+            "To infinity and beyond! 🚀💝";
+        document.getElementById("question").innerText =
+            "Will you be my Valentine?";
+        step = 3;
+    }
+    else if (step === 3) {
+        document.getElementById("question").innerText =
+            "Guess who's the luckiest person... Me 🤭";
+        document.getElementById("response").innerText =
+            "I love you to the moon and back! 🌙✨";
+        document.getElementById("buttons").classList.add("hidden");
+        startHearts();
+    }
+}
+
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 30) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 10000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
